@@ -189,9 +189,11 @@ function copyBranch() {
           <Tip :text="t('focus.tip')">
             <button class="btn" @click="setFocus(p.id); st.sel = null"><Icon name="focus" />{{ t('focus.isolate') }}<kbd>F</kbd></button>
           </Tip>
-          <a class="btn" :href="`${p.url}/files`" target="_blank" rel="noopener" @click="readPr(p)">{{ t('drawer.files') }}</a>
+          <Tip :text="t('drawer.files')">
+            <a class="btn icon" :href="`${p.url}/files`" target="_blank" rel="noopener" :aria-label="t('drawer.files')" @click="readPr(p)"><Icon name="files" /></a>
+          </Tip>
           <Tip :text="t('drawer.copyTip')">
-            <button class="btn" @click="copyBranch"><Icon name="copy" />{{ t('drawer.copy') }}</button>
+            <button class="btn icon" :aria-label="t('drawer.copy')" @click="copyBranch"><Icon name="copy" /></button>
           </Tip>
         </div>
       </DialogContent>

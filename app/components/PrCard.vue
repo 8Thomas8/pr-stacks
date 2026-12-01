@@ -8,6 +8,8 @@ const open = (id: string) => {
   st.sel = id
 }
 const p = computed(() => props.pr)
+const needed = computed(() => st.settings?.approvals ?? 1)
+const approved = computed(() => p.value.reviews.filter(r => r.s === 'APPROVED' && r.after === 0).length)
 const rels = computed(() => relsOf(p.value))
 const grouped = computed(() => rels.value.filter(r => r.k === 'link').length > 1)
 const notes = computed(() => (grouped.value ? rels.value.filter(r => r.k !== 'link') : rels.value))
@@ -30,7 +32,6 @@ const more = computed(() => (slots.value > 2 ? rels.value.filter(r => !shown.val
     @pointermove="hoverSeen(p.id, $event)"
   >
     <Tip v-if="step" :text="stepTip(step, parent)"><span class="step">{{ step }}</span></Tip>
-    <ForMeTag :pr="p" />
     <header v-if="blocking(p)" class="c-top conf">
       <PrRef :pr="p" />
       <ConflictTip :pr="p"><span class="conf-msg"><Icon name="conflict" />{{ t('card.conflict') }}</span></ConflictTip>
@@ -45,6 +46,7 @@ const more = computed(() => (slots.value > 2 ? rels.value.filter(r => !shown.val
     </header>
     <div class="c-main" :class="{ 'has-notes': !lean && rels.length, 'has-notes-2': !lean && slots >= 2 }">
       <h3 :id="`t-${p.id}`" class="c-title">{{ p.title }}</h3>
+      <ForMeTag :pr="p" />
       <div class="byline">
         <AuthorChip :login="p.author" />
         <CardLabels v-if="p.labels.length" :labels="p.labels" />
@@ -72,6 +74,9 @@ const more = computed(() => (slots.value > 2 ? rels.value.filter(r => !shown.val
       </div>
       <div class="c-end">
         <RelFlag v-if="lean && rels.length" :rels="rels" :pr="p" :parent="parent" />
+        <Tip v-if="!p.draft && p.reviews.length" :text="t('card.approvals', { n: approved, total: needed }, approved)">
+          <span class="appr" :class="{ done: approved >= needed }" :aria-label="t('card.approvals', { n: approved, total: needed }, approved)"><Icon name="check" />{{ approved }}/{{ needed }}</span>
+        </Tip>
         <PrMetas :pr="p" />
       </div>
     </footer>

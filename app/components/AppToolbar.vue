@@ -61,8 +61,8 @@ const sub = computed(() => (st.mode === 'auto' ? t('toolbar.next', { n: `${Math.
           { value: 'auto', label: t('toolbar.auto', { every: every(st.autoS) }), tip: t('toolbar.autoTip', { every: every(st.autoS) }) },
         ]"
       />
-      <Tip :text="t('toolbar.syncTip')">
-        <div class="sync-meta"><b><span class="live-dot"></span>{{ ago }}</b><span>{{ sub }}</span></div>
+      <Tip :text="`${t('toolbar.syncTip')} ${sub}`">
+        <div class="sync-meta"><b><span class="live-dot"></span>{{ ago }}</b></div>
       </Tip>
       <Tip :text="t('toolbar.refreshTip')">
         <button class="refresh" :class="{ spin: st.refreshing }" :aria-label="t('toolbar.refresh')" @click="refresh()">
