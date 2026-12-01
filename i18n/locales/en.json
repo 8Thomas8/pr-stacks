@@ -320,7 +320,23 @@
     "densitySet": "Display: {name}",
     "themeSet": "Theme: {name}",
     "langSet": "Language: English",
-    "settings": "Repositories and rules…"
+    "settings": "Repositories and rules…",
+    "palette": "Colour palette",
+    "filters": "Filters",
+    "palettes": {
+      "cobalt": "Cobalt",
+      "cobaltHint": "Blue accent (default)",
+      "graphite": "Graphite",
+      "graphiteHint": "Neutral grey with a teal accent",
+      "sable": "Sand",
+      "sableHint": "Warm paper tones with a slate blue accent",
+      "minuit": "Midnight",
+      "minuitHint": "Deep blue-grey",
+      "contrast": "High contrast",
+      "contrastHint": "Maximum contrast, black or white borders",
+      "colorblind": "Colour-blind friendly",
+      "colorblindHint": "Blue, teal, amber and crimson statuses, with shapes as backup"
+    }
   },
   "linkState": {
     "open": "Open",

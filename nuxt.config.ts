@@ -14,7 +14,7 @@ export default defineNuxtConfig({
     },
   },
   // fonts are bundled so the desktop app works offline
-  css: ['@fontsource-variable/geist', '@fontsource-variable/geist-mono', '@fontsource-variable/schibsted-grotesk', '~/assets/css/main.css'],
+  css: ['@fontsource-variable/geist', '@fontsource-variable/geist-mono', '@fontsource-variable/schibsted-grotesk', '~/assets/css/main.css', '~/assets/css/palettes.css'],
   devServer: { host: '127.0.0.1', port: 4321 },
   compatibilityDate: '2026-09-01',
   eslint: { config: { stylistic: true } },
