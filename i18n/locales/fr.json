@@ -222,10 +222,20 @@
     "open": "Ouvrir sur GitHub"
   },
   "list": {
-    "by": "par",
     "fresh": "{names} à jour",
     "sinceTip": "Qui a reviewé le dernier commit, et dont la review est à refaire",
-    "redo": "{names} à refaire"
+    "redo": "{names} à refaire",
+    "sortLabel": "Trier la liste",
+    "sortStackTip": "Ordre des piles : PR regroupées par pile, dans l’ordre de fusion",
+    "sortStatusTip": "Les plus urgentes d’abord : conflits, changements demandés, en review, approuvées, brouillons. Affiche toutes les PR dans une liste à plat.",
+    "sortUpdatedTip": "Les plus récemment mises à jour d’abord. Affiche toutes les PR dans une liste à plat.",
+    "cols": {
+      "pr": "PR",
+      "status": "Statut",
+      "reviews": "Reviews",
+      "activity": "Activité",
+      "updated": "Mise à jour"
+    }
   },
   "drawer": {
     "ghUnread": "{n} notification GitHub non lue : | {n} notifications GitHub non lues :",

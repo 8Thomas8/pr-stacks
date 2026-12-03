@@ -222,10 +222,20 @@
     "open": "Open on GitHub"
   },
   "list": {
-    "by": "by",
     "fresh": "{names} up to date",
     "sinceTip": "Who reviewed the latest commit, and whose review needs redoing",
-    "redo": "{names} to redo"
+    "redo": "{names} to redo",
+    "sortLabel": "Sort the list",
+    "sortStackTip": "Stack order: PRs grouped by stack, in merge order",
+    "sortStatusTip": "Most urgent first: conflicts, changes requested, in review, approved, drafts. Shows every PR in one flat list.",
+    "sortUpdatedTip": "Most recently updated first. Shows every PR in one flat list.",
+    "cols": {
+      "pr": "PR",
+      "status": "Status",
+      "reviews": "Reviews",
+      "activity": "Activity",
+      "updated": "Updated"
+    }
   },
   "drawer": {
     "ghUnread": "{n} unread GitHub notification: | {n} unread GitHub notifications:",
