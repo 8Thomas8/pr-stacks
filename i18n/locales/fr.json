@@ -300,7 +300,8 @@
     "modeAuto": "Synchro auto ({every}), même fenêtre masquée",
     "modeManual": "Synchro manuelle : bouton ↻ ou touche R",
     "linksFailed": "Impossible de vérifier les PR mentionnées",
-    "unexpected": "Erreur inattendue"
+    "unexpected": "Erreur inattendue",
+    "reposFailed": "Certains dépôts n’ont pas pu être actualisés"
   },
   "options": {
     "lang": "Langue",
