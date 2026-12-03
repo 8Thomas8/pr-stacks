@@ -289,6 +289,8 @@ async function refresh({ silent = false } = {}) {
     if (prev) keepConflicts(prev.prs, data.prs)
     const linkErrors = data.linkErrors.join(', ')
     if (linkErrors && linkErrors !== prev?.linkErrors.join(', ')) toast(t('sync.linksFailed'), linkErrors, 'error')
+    const repoErrors = data.repoErrors.map(e => e.repo).join(', ')
+    if (repoErrors && repoErrors !== prev?.repoErrors.map(e => e.repo).join(', ')) toast(t('sync.reposFailed'), repoErrors, 'error')
     snap.value = data
     st.loadError = null
     st.lastSync = Date.now()

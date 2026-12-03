@@ -90,6 +90,7 @@ export interface Snapshot {
   cost: number
   at: string
   linkErrors: string[]
+  repoErrors: { repo: string, error: string }[]
   settings: SyncSettings
 }
 
