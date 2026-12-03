@@ -319,19 +319,29 @@ async function fetchRepos(refs: RepoRef[], ci: boolean, force: boolean) {
   }
   const seen = await probe(refs, ci)
   let cost = seen?.rate.cost ?? 0
-  const repos = await Promise.all(refs.map(async (r, i) => {
+  const repoErrors: Snapshot['repoErrors'] = []
+  const fetched = await Promise.all(refs.map(async (r, i) => {
     const key = `${r.owner}/${r.name}:${ci}`
     const stamp = seen?.stamps[i]
     const hit = repoCache.get(key)
     if (seen && !force && stamp && hit?.stamp === stamp && settled(hit.data)) {
       return { ...hit.data, viewer: seen.viewer, rate: seen.rate }
     }
-    const data = await fetchRepo(r, ci)
-    cost += data.rate.cost
-    if (stamp) repoCache.set(key, { stamp, at: Date.now(), data })
-    return data
+    try {
+      const data = await fetchRepo(r, ci)
+      cost += data.rate.cost
+      if (stamp) repoCache.set(key, { stamp, at: Date.now(), data })
+      return data
+    }
+    catch (e) {
+      // one failing repository must not hide the others: keep its last data when we have some
+      repoErrors.push({ repo: `${r.owner}/${r.name}`, error: (e as Error).message })
+      return hit?.data ?? null
+    }
   }))
-  return { repos, cost }
+  const repos = fetched.filter((r): r is RepoData => !!r)
+  if (!repos.length) throw new Error(repoErrors.map(e => e.error).join('; '))
+  return { repos, cost, repoErrors }
 }
 
 const inflight = new Map<string, Promise<Snapshot>>()
@@ -347,7 +357,7 @@ export function getSnapshot(opts: SyncOptions): Promise<Snapshot> {
       const [owner, name] = r.split('/') as [string, string]
       return { owner, name }
     })
-    const { repos, cost } = await fetchRepos(refs, ci, opts.force)
+    const { repos, cost, repoErrors } = await fetchRepos(refs, ci, opts.force)
     const { prs, people, labels, elsewhere } = normalize(repos, opts)
     const links = await lookupLinks([...elsewhere.values()].flat(), ci)
     for (const [p, keys] of elsewhere) {
@@ -360,6 +370,7 @@ export function getSnapshot(opts: SyncOptions): Promise<Snapshot> {
       cost: cost + links.cost,
       at: new Date().toISOString(),
       linkErrors: links.failed,
+      repoErrors,
       settings: { repos: opts.repos, approvals: opts.approvals, fresh: opts.fresh },
     }
   })().finally(() => inflight.delete(key))

@@ -284,7 +284,8 @@
     "modeAuto": "Auto sync every {every}, even with the window hidden",
     "modeManual": "Manual sync: ↻ button or R key",
     "linksFailed": "Couldn't look up mentioned PRs",
-    "unexpected": "Unexpected error"
+    "unexpected": "Unexpected error",
+    "reposFailed": "Some repositories could not be refreshed"
   },
   "options": {
     "lang": "Language",

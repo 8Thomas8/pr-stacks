@@ -154,7 +154,7 @@ export function demoSnapshot({ ci, approvals, fresh }: Pick<SyncOptions, 'ci' | 
     me: 'alice-m', ci, prs, people: PEOPLE, labels: LABELS,
     rate: { remaining: 4870, limit: 5000, cost: 2 },
     repos: [{ key: 'web', slug: 'acme/web', defaultBranch: 'main' }, { key: 'api', slug: 'acme/api', defaultBranch: 'main' }],
-    cost: 2, at: new Date().toISOString(), linkErrors: [],
+    cost: 2, at: new Date().toISOString(), linkErrors: [], repoErrors: [],
     settings: { repos: ['acme/web', 'acme/api'], approvals, fresh },
   }
 }
