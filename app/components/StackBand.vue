@@ -166,12 +166,14 @@ function onHeaderClick(e: MouseEvent) {
             />
           </div>
         </div>
-        <Tip v-if="hidden.left" :text="t('band.hintLeftTip')">
-          <button class="edge-hint left" @click="scrollBy(-1)"><Icon name="chevL" />{{ t('band.hiddenLeft', { n: hidden.left }, hidden.left) }}</button>
-        </Tip>
-        <Tip v-if="hidden.right" :text="t('band.hintRightTip')">
-          <button class="edge-hint right" @click="scrollBy(1)">{{ t('band.hiddenRight', { n: hidden.right }, hidden.right) }}<Icon name="chevR" /></button>
-        </Tip>
+        <div class="edge-rail">
+          <Tip v-if="hidden.left" :text="t('band.hintLeftTip')">
+            <button class="edge-hint left" @click="scrollBy(-1)"><Icon name="chevL" />{{ t('band.hiddenLeft', { n: hidden.left }, hidden.left) }}</button>
+          </Tip>
+          <Tip v-if="hidden.right" :text="t('band.hintRightTip')">
+            <button class="edge-hint right" @click="scrollBy(1)">{{ t('band.hiddenRight', { n: hidden.right }, hidden.right) }}<Icon name="chevR" /></button>
+          </Tip>
+        </div>
       </div>
     </CollapsibleContent>
   </CollapsibleRoot>
