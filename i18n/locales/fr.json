@@ -174,7 +174,9 @@
     "hintRightTip": "Afficher la suite de la pile. Tu peux aussi glisser le fond avec la souris.",
     "details": "Cliquer pour le détail",
     "draftAlert": "{n} draft en conflit | {n} drafts en conflit",
-    "draftAlertTip": "Drafts : à rebaser avant de les passer en ready."
+    "draftAlertTip": "Drafts : à rebaser avant de les passer en ready.",
+    "ready": "{list} prête à fusionner",
+    "readyTip": "Position 1 de la pile, approuvée et sans conflit."
   },
   "card": {
     "forMe": {

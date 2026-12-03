@@ -4,6 +4,10 @@ import type { PullRequest } from '#shared/types/pr'
 const props = defineProps<{ pr: PullRequest, step?: number, parent?: PullRequest, abs?: { x: number, y: number }, delay: number }>()
 const { st, lean, pulseClass, hoverSeen, rels: relsOf, blocking } = useStacks()
 const { t, fmtFull, since, stepTip } = useFmt()
+function move(e: KeyboardEvent, dir: 1 | -1) {
+  const all = [...document.querySelectorAll<HTMLElement>('.card')].filter(c => c.offsetParent)
+  all[all.indexOf(e.currentTarget as HTMLElement) + dir]?.focus()
+}
 const open = (id: string) => {
   st.sel = id
 }
@@ -27,6 +31,10 @@ const more = computed(() => (slots.value > 2 ? rels.value.filter(r => !shown.val
     :aria-labelledby="`t-${p.id}`"
     @click="open(p.id)"
     @keydown.enter.self="open(p.id)"
+    @keydown.right.self.prevent="move($event, 1)"
+    @keydown.down.self.prevent="move($event, 1)"
+    @keydown.left.self.prevent="move($event, -1)"
+    @keydown.up.self.prevent="move($event, -1)"
     @mouseenter="st.hover = p.id"
     @mouseleave="st.hover = null"
     @pointermove="hoverSeen(p.id, $event)"
@@ -55,7 +63,7 @@ const more = computed(() => (slots.value > 2 ? rels.value.filter(r => !shown.val
         <div class="c-dates"><Icon name="clock" /><time :datetime="p.createdAt">{{ since('opened', p.createdAt, st.now) }}</time> · <time :datetime="p.updatedAt">{{ since('updated', p.updatedAt, st.now) }}</time></div>
         <template #content>{{ t('dates.created', { at: fmtFull(p.createdAt) }) }}<br />{{ t('dates.updated', { at: fmtFull(p.updatedAt) }) }}</template>
       </Tip>
-      <PrDesc v-if="!lean" :body="p.body" />
+      <PrDesc v-if="!lean && !rels.length" :body="p.body" />
       <div v-if="!lean && rels.length" class="notes">
         <RelNote v-for="r in shown" :key="relKey(r)" :rel="r" :pr="p" :parent="parent" />
         <MentionsNote v-if="!more.length" :rels="rels" :pr="p" :parent="parent" />
@@ -75,7 +83,7 @@ const more = computed(() => (slots.value > 2 ? rels.value.filter(r => !shown.val
       <div class="c-end">
         <RelFlag v-if="lean && rels.length" :rels="rels" :pr="p" :parent="parent" />
         <Tip v-if="!p.draft && p.reviews.length" :text="t('card.approvals', { n: approved, total: needed }, approved)">
-          <span class="appr" :class="{ done: approved >= needed }" :aria-label="t('card.approvals', { n: approved, total: needed }, approved)"><Icon name="check" />{{ approved }}/{{ needed }}</span>
+          <span class="appr" :class="{ done: approved >= needed }" :aria-label="t('card.approvals', { n: approved, total: needed }, approved)"><span class="appr-bar"><s :style="{ width: `${Math.min(100, (approved / needed) * 100)}%` }"></s></span>{{ approved }}/{{ needed }}</span>
         </Tip>
         <PrMetas :pr="p" />
       </div>

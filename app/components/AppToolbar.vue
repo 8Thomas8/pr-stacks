@@ -1,11 +1,19 @@
 <script setup lang="ts">
-const { st, repos, every, refresh, setMode, setView, openPrefs } = useStacks()
+import { DropdownMenuContent, DropdownMenuItemIndicator, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuRoot, DropdownMenuTrigger } from 'reka-ui'
+
+const { st, repos, every, refresh, setMode, setAutoS, setView, openPrefs } = useStacks()
 const { t } = useI18n()
 const search = ref<HTMLInputElement>()
 defineExpose({ focusSearch: () => search.value?.focus() })
 
 const view = computed({ get: () => st.view, set: setView })
-const mode = computed({ get: () => st.mode, set: m => setMode(m) })
+const syncChoice = computed(() => (st.mode === 'auto' ? String(st.autoS) : 'manual'))
+function pickSync(v: unknown) {
+  if (typeof v !== 'string') return
+  if (v === 'manual') return setMode('manual')
+  if (Number(v) !== st.autoS) setAutoS(Number(v))
+  if (st.mode !== 'auto') setMode('auto', true)
+}
 const ago = computed(() => {
   if (!st.lastSync) return t('toolbar.loading')
   const s = Math.max(0, Math.round((st.now - st.lastSync) / 1000))
@@ -52,24 +60,26 @@ const sub = computed(() => (st.mode === 'auto' ? t('toolbar.next', { n: `${Math.
     </label>
     <div class="spacer"></div>
     <GhBadge />
-    <div class="sync" :class="{ auto: st.mode === 'auto' }">
-      <SegToggle
-        v-model="mode"
-        :label="t('toolbar.syncMode')"
-        :options="[
-          { value: 'manual', label: t('toolbar.manual'), tip: t('toolbar.manualTip') },
-          { value: 'auto', label: t('toolbar.auto', { every: every(st.autoS) }), tip: t('toolbar.autoTip', { every: every(st.autoS) }) },
-        ]"
-      />
-      <Tip :text="`${t('toolbar.syncTip')} ${sub}`">
-        <div class="sync-meta"><b><span class="live-dot"></span>{{ ago }}</b></div>
-      </Tip>
-      <Tip :text="t('toolbar.refreshTip')">
-        <button class="refresh" :class="{ spin: st.refreshing }" :aria-label="t('toolbar.refresh')" @click="refresh()">
-          <svg class="ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" :style="{ strokeDashoffset: st.mode === 'auto' ? 126 * (st.countdown / st.autoS) : 0 }" /></svg>
-          <Icon name="refresh" />
+    <div class="split" :class="{ auto: st.mode === 'auto' }">
+      <Tip :text="`${t('toolbar.refreshTip')} ${sub}`">
+        <button class="split-main" :class="{ spin: st.refreshing }" :aria-label="t('toolbar.refresh')" @click="refresh()">
+          <Icon name="refresh" /><span class="split-t"><span class="live-dot"></span>{{ ago }}</span>
         </button>
       </Tip>
+      <DropdownMenuRoot>
+        <DropdownMenuTrigger class="split-menu" :aria-label="t('toolbar.syncMode')">
+          {{ st.mode === 'auto' ? t('toolbar.auto', { every: every(st.autoS) }) : t('toolbar.manual') }}<Icon name="chev" />
+        </DropdownMenuTrigger>
+        <DropdownMenuPortal>
+          <DropdownMenuContent class="menu" align="end" :side-offset="6">
+            <DropdownMenuRadioGroup :model-value="syncChoice" @update:model-value="pickSync">
+              <DropdownMenuRadioItem value="manual" class="menu-i"><span class="menu-t"><span>{{ t('toolbar.manual') }}</span><small>{{ t('toolbar.manualTip') }}</small></span><DropdownMenuItemIndicator class="menu-ck"><Icon name="check" /></DropdownMenuItemIndicator></DropdownMenuRadioItem>
+              <DropdownMenuRadioItem v-for="s in AUTO_CHOICES" :key="s" :value="String(s)" class="menu-i"><span class="menu-t"><span>{{ t('toolbar.auto', { every: every(s) }) }}</span></span><DropdownMenuItemIndicator class="menu-ck"><Icon name="check" /></DropdownMenuItemIndicator></DropdownMenuRadioItem>
+            </DropdownMenuRadioGroup>
+          </DropdownMenuContent>
+        </DropdownMenuPortal>
+      </DropdownMenuRoot>
+      <i class="split-bar" :style="{ transform: `scaleX(${st.mode === 'auto' ? st.countdown / st.autoS : 0})` }"></i>
     </div>
     <NotifyCenter />
     <Tip :text="t('prefs.tip')" side="bottom">
