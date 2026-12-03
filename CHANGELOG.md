@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.6.0](https://github.com/8Thomas8/pr-stacks/compare/v0.5.0...v0.6.0) (2026-12-03)
+
+
+### Features
+
+* **drawer:** show today, yesterday and the full date on review and commit times ([#39](https://github.com/8Thomas8/pr-stacks/issues/39)) ([1996909](https://github.com/8Thomas8/pr-stacks/commit/19969091a647cf122d4d4d02e90589fb3355bd8f))
+* **list:** turn the list into a sortable table with hover actions ([#40](https://github.com/8Thomas8/pr-stacks/issues/40)) ([e788a01](https://github.com/8Thomas8/pr-stacks/commit/e788a0163ebf89e2ecf57b91943732b4b2e5f7da))
+* **stacks:** keep the hidden PRs hint in view while scrolling ([#38](https://github.com/8Thomas8/pr-stacks/issues/38)) ([7e58f0e](https://github.com/8Thomas8/pr-stacks/commit/7e58f0ecfd2661dd67809ec96a25534a349d83ca))
+* **stacks:** split sync button, ready-to-merge badge, approvals bar and arrow navigation ([#41](https://github.com/8Thomas8/pr-stacks/issues/41)) ([cb7f3b0](https://github.com/8Thomas8/pr-stacks/commit/cb7f3b00c50ba40fd25ccba839e48978de58d2be))
+* **themes:** add five colour palettes with a picker in preferences ([#36](https://github.com/8Thomas8/pr-stacks/issues/36)) ([2b8c022](https://github.com/8Thomas8/pr-stacks/commit/2b8c0229414c95f9f6534faafc07954bc0168497))
+* **ui:** clickable summary, inline review tag and approvals on cards, calmer toolbar and drawer ([#35](https://github.com/8Thomas8/pr-stacks/issues/35)) ([4e31463](https://github.com/8Thomas8/pr-stacks/commit/4e314633937160fe451bbef12bb6ade5907b539d))
+
+
+### Bug Fixes
+
+* **sync:** keep the repositories that loaded when another one fails ([#37](https://github.com/8Thomas8/pr-stacks/issues/37)) ([31f7cf5](https://github.com/8Thomas8/pr-stacks/commit/31f7cf521b4c657ab7f81cfe44b5d1dd4add0454))
+* **ui:** raise control contrast, calm the animations and add CI shapes ([#34](https://github.com/8Thomas8/pr-stacks/issues/34)) ([e69e169](https://github.com/8Thomas8/pr-stacks/commit/e69e169070401b99d100930267091e483b525d5d))
+
 ## [0.5.0](https://github.com/8Thomas8/pr-stacks/compare/v0.4.0...v0.5.0) (2026-11-01)
 
 
