@@ -174,7 +174,9 @@
     "hintRightTip": "Show the rest of the stack. You can also drag the background with the mouse.",
     "details": "Click for details",
     "draftAlert": "{n} draft in conflict | {n} drafts in conflict",
-    "draftAlertTip": "Drafts: to rebase before they are marked ready."
+    "draftAlertTip": "Drafts: to rebase before they are marked ready.",
+    "ready": "{list} ready to merge",
+    "readyTip": "Position 1 of the stack, approved and without conflict."
   },
   "card": {
     "forMe": {
