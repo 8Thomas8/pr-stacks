@@ -127,6 +127,10 @@
     "rework": {
       "l": "Mes PR à reprendre",
       "tip": "Tes PR avec des changements demandés, des commentaires non résolus ou un conflit avec leur base."
+    },
+    "conflict": {
+      "l": "En conflit",
+      "tip": "PR ouvertes que GitHub ne peut pas fusionner dans leur base. Les brouillons sont exclus."
     }
   },
   "summary": {
@@ -142,7 +146,8 @@
     "collapseAllTip": "Replier toutes les piles et groupes, dans les deux vues",
     "expandAllTip": "Déplier toutes les piles et groupes, dans les deux vues",
     "draftConflicts": "+{n} draft en conflit | +{n} drafts en conflit",
-    "draftConflictsTip": "Pas urgent : les drafts ne sont pas prêtes pour la review."
+    "draftConflictsTip": "Pas urgent : les drafts ne sont pas prêtes pour la review.",
+    "filterTip": "Afficher uniquement ces PR"
   },
   "band": {
     "stack": "Pile · {n} PR",
@@ -201,7 +206,8 @@
     "draftConflictTip": "Draft en conflit avec sa base : à rebaser avant de la passer en ready. Pas urgent tant qu’elle est en draft.",
     "mentions": "Mentionne",
     "mentionsN": "Mentionne {n} PR",
-    "moreLinks": "+{n} autre | +{n} autres"
+    "moreLinks": "+{n} autre | +{n} autres",
+    "approvals": "{n} approbation sur {total} | {n} approbations sur {total}"
   },
   "review": {
     "redo": "{commits} poussé(s) depuis : review à refaire",
