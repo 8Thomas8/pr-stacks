@@ -6,10 +6,15 @@ export function useFmt() {
   function fmtAt(iso?: string) {
     if (!iso) return ''
     const d = new Date(iso)
-    if (Date.now() - d.getTime() < 6 * 864e5) {
-      return `${d.toLocaleDateString(locale.value, { weekday: 'short' })} ${d.toLocaleTimeString(locale.value, { hour: '2-digit', minute: '2-digit' })}`
+    const now = new Date()
+    const days = Math.max(0, Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime() - new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()) / 864e5))
+    const time = d.toLocaleTimeString(locale.value, { hour: '2-digit', minute: '2-digit' })
+    if (days <= 1) {
+      const day = new Intl.RelativeTimeFormat(locale.value, { numeric: 'auto' }).format(-days, 'day')
+      return `${day.charAt(0).toLocaleUpperCase(locale.value)}${day.slice(1)}, ${time}`
     }
-    return d.toLocaleDateString(locale.value, { day: 'numeric', month: 'short' })
+    if (days < 6) return `${d.toLocaleDateString(locale.value, { weekday: 'short', day: 'numeric', month: 'short' })}, ${time}`
+    return d.toLocaleDateString(locale.value, { day: 'numeric', month: 'short', year: d.getFullYear() === now.getFullYear() ? undefined : 'numeric' })
   }
   function fmtFull(iso: string) {
     let f = fullFmts.get(locale.value)

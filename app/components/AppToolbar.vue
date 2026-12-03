@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { DropdownMenuContent, DropdownMenuItemIndicator, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuRoot, DropdownMenuTrigger } from 'reka-ui'
 
-const { st, repos, every, refresh, setMode, setAutoS, setView, openPrefs } = useStacks()
+const { st, snap, repos, every, refresh, setMode, setAutoS, setView, openPrefs } = useStacks()
 const { t } = useI18n()
 const search = ref<HTMLInputElement>()
 defineExpose({ focusSearch: () => search.value?.focus() })
@@ -18,6 +18,10 @@ const ago = computed(() => {
   if (!st.lastSync) return t('toolbar.loading')
   const s = Math.max(0, Math.round((st.now - st.lastSync) / 1000))
   return s < 60 ? t('toolbar.agoS', { n: s }) : t('toolbar.agoM', { n: Math.floor(s / 60) })
+})
+const syncProblem = computed(() => {
+  if (st.loadError && st.lastSync) return st.loadError
+  return snap.value?.repoErrors.map(e => e.error).join('\n') || ''
 })
 const bar = ref<HTMLElement>()
 let ro: ResizeObserver | undefined
@@ -42,7 +46,7 @@ const sub = computed(() => (st.mode === 'auto' ? t('toolbar.next', { n: `${Math.
       </svg>
       <span class="brand-name"><span>PR</span> Stacks</span>
     </div>
-    <Tip v-if="st.loadError && st.lastSync" :text="st.loadError">
+    <Tip v-if="syncProblem" :text="syncProblem">
       <span class="example">{{ t('toolbar.syncError') }}</span>
     </Tip>
     <SegToggle
