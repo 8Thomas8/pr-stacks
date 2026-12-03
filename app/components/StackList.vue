@@ -132,21 +132,21 @@ function toggle(b: Band, e: MouseEvent) {
             </div>
           </div>
           <div class="l-side">
-            <StatusPill :status="p.status" />
+            <div class="l-stc"><StatusPill :status="p.status" /></div>
             <div class="l-revs">
-              <div class="revs">
-                <ReviewChip v-for="r in p.reviews" :key="r.by" :review="r" :pop="st.popAv.has(p.id + r.by)" />
-                <span v-if="!p.reviews.length" class="no-rev">{{ t('card.noReviewer') }}</span>
-              </div>
-              <Tip v-if="fresh || stale">
+              <Tip v-if="!p.draft" :text="fresh || stale ? undefined : t('card.noReviewer')">
                 <div class="l-rn" :class="{ done: ok >= needed }">
                   <span>{{ ok }}/{{ needed }}</span><span v-if="redo" class="warn" :aria-label="t('list.redo', { names: stale })">↻</span>
                 </div>
-                <template #content>
+                <template v-if="fresh || stale" #content>
                   <span v-if="fresh">{{ t('list.fresh', { names: fresh }) }}</span><br v-if="fresh && stale" />
                   <span v-if="stale">{{ t('list.redo', { names: stale }) }}</span>
                 </template>
               </Tip>
+              <span v-else class="no-rev">—</span>
+              <div class="revs">
+                <ReviewChip v-for="r in p.reviews" :key="r.by" :review="r" :pop="st.popAv.has(p.id + r.by)" />
+              </div>
             </div>
             <PrMetas :pr="p" total />
             <div class="l-upd">
