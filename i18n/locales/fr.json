@@ -321,7 +321,23 @@
     "densitySet": "Affichage : {name}",
     "themeSet": "Thème : {name}",
     "langSet": "Langue : français",
-    "settings": "Dépôts et règles…"
+    "settings": "Dépôts et règles…",
+    "palette": "Palette de couleurs",
+    "filters": "Filtres",
+    "palettes": {
+      "cobalt": "Cobalt",
+      "cobaltHint": "Accent bleu (par défaut)",
+      "graphite": "Graphite",
+      "graphiteHint": "Gris neutre avec un accent vert d’eau",
+      "sable": "Sable",
+      "sableHint": "Tons papier chauds avec un accent bleu ardoise",
+      "minuit": "Minuit",
+      "minuitHint": "Bleu-gris profond",
+      "contrast": "Contraste élevé",
+      "contrastHint": "Contraste maximal, bordures noires ou blanches",
+      "colorblind": "Daltonisme",
+      "colorblindHint": "Statuts en bleu, vert d’eau, ambre et cramoisi, avec des formes en renfort"
+    }
   },
   "linkState": {
     "open": "Ouverte",

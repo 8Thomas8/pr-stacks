@@ -3,7 +3,7 @@ import { DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPor
 import type { SyncSettings } from '#shared/types/pr'
 import type { IconName } from './Icon.vue'
 
-const { st, every, toast, setSettings, setCi, setAutoS, setDensity, setHideDrafts } = useStacks()
+const { st, every, toast, setSettings, setCi, setAutoS, setDensity, setPalette, setHideDrafts } = useStacks()
 const { ds, desktop, checkGh, setTheme, setNotify, setNotifyKind, setInbox, setBadge, testNotification, setAppPref } = useDesktop()
 const { t, locale, locales, setLocale } = useI18n()
 
@@ -27,6 +27,7 @@ const lang = computed({
   },
 })
 const theme = computed({ get: () => ds.theme, set: setTheme })
+const palette = computed({ get: () => st.palette, set: (v: string) => setPalette(v as Palette) })
 const DENSITIES = ['comfortable', 'compact', 'ultra'] as const
 const density = computed({ get: () => st.density, set: (v: string) => setDensity(v as Density) })
 const hideDrafts = computed({ get: () => st.hideDrafts, set: setHideDrafts })
@@ -136,6 +137,16 @@ async function recheck() {
                 </div>
               </section>
               <section class="modal-sec">
+                <h5>{{ t('options.palette') }}</h5>
+                <RadioGroupRoot v-model="palette" class="choice-list" :aria-label="t('options.palette')">
+                  <RadioGroupItem v-for="pal in PALETTES" :key="pal" :value="pal" class="choice">
+                    <span class="choice-dot"></span>
+                    <span class="pal-sw" :data-palette-preview="pal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                    <span class="menu-t"><span>{{ t(`options.palettes.${pal}`) }}</span><small>{{ t(`options.palettes.${pal}Hint`) }}</small></span>
+                  </RadioGroupItem>
+                </RadioGroupRoot>
+              </section>
+              <section class="modal-sec">
                 <h5>{{ t('options.display') }}</h5>
                 <RadioGroupRoot v-model="density" class="choice-list" :aria-label="t('options.display')">
                   <RadioGroupItem v-for="d in DENSITIES" :key="d" :value="d" class="choice">
@@ -143,6 +154,9 @@ async function recheck() {
                     <span class="menu-t"><span>{{ t(`options.density.${d}`) }}</span><small>{{ t(`options.density.${d}Hint`) }}</small></span>
                   </RadioGroupItem>
                 </RadioGroupRoot>
+              </section>
+              <section class="modal-sec">
+                <h5>{{ t('options.filters') }}</h5>
                 <label class="field toggle">
                   <span class="menu-t"><span>{{ t('options.hideDrafts') }}</span><small>{{ t('options.hideDraftsHint') }}</small></span>
                   <SwitchRoot v-model="hideDrafts" class="switch" :aria-label="t('options.hideDrafts')"><SwitchThumb class="switch-thumb" /></SwitchRoot>

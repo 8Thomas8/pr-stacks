@@ -13,6 +13,10 @@ watchEffect(() => {
   desktop()?.setLang(locale.value)
 })
 watchEffect(() => {
+  if (st.palette === 'cobalt') delete document.documentElement.dataset.palette
+  else document.documentElement.dataset.palette = st.palette
+})
+watchEffect(() => {
   if (st.density === 'comfortable') delete document.documentElement.dataset.density
   else document.documentElement.dataset.density = st.density
 })

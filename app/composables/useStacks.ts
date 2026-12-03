@@ -4,6 +4,8 @@ import type { Rel } from '~/utils/stacks'
 type Translate = ReturnType<typeof useI18n>['t']
 
 export type Density = 'comfortable' | 'compact' | 'ultra'
+export const PALETTES = ['cobalt', 'graphite', 'sable', 'minuit', 'contrast', 'colorblind'] as const
+export type Palette = typeof PALETTES[number]
 export type QuickKey = 'all' | 'new' | 'gh' | 'review' | 'mine' | 'rework' | 'conflict'
 export type ToastKind = 'ok' | 'error' | 'info'
 export interface Toast { id: number, msg: string, sub?: string, kind: ToastKind }
@@ -50,6 +52,7 @@ const st = reactive({
   mode: (ls.get('stacks-mode') === 'auto' ? 'auto' : 'manual') as 'manual' | 'auto',
   ci: ls.get('stacks-ci') === 'on',
   density: (['compact', 'ultra'].includes(ls.get('stacks-density') ?? '') ? ls.get('stacks-density') : 'comfortable') as Density,
+  palette: (PALETTES.find(p => p === ls.get('stacks-palette')) ?? 'cobalt') as Palette,
   q: '',
   quick: 'all' as QuickKey,
   repos: new Set<string>(),
@@ -378,6 +381,10 @@ function setDensity(d: Density) {
   ls.set('stacks-density', d)
   toast(t('options.densitySet', { name: t(`options.density.${d}`) }), undefined, 'ok')
 }
+function setPalette(p: Palette) {
+  st.palette = p
+  ls.set('stacks-palette', p)
+}
 function setView(v: 'graph' | 'list') {
   st.view = v
   ls.set('stacks-view', v)
@@ -414,7 +421,7 @@ export function useStacks() {
   return {
     st, snap, prs, me, repos, tree, forest, visibleBands, QUICK, every,
     person, byId, submitted, sinceLastReview, toApproveByMe, reviewRequested, forMe, blocking, blocks, rels, pulseClass, hoverSeen, pathHas, matches, visible, between,
-    toast, dropToast, setCollapsed, setAllFolded, setFocus, setFolded, refresh, setMode, setCi, setAutoS, setDensity, setHideDrafts, setView, start, useTranslate, setSettings, openPrefs,
+    toast, dropToast, setCollapsed, setAllFolded, setFocus, setFolded, refresh, setMode, setCi, setAutoS, setDensity, setPalette, setHideDrafts, setView, start, useTranslate, setSettings, openPrefs,
     lean,
     ls,
     showCi: computed(() => !!snap.value?.ci),
